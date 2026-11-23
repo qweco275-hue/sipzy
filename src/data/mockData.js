@@ -1,17 +1,4 @@
-export const INITIAL_USER = {
-  id: "usr_001",
-  name: "Bagus Wicaksono",
-  email: "bagus.coffee@sipzy.id",
-  phone: "+62 812-3456-7890",
-  location: "Depok, Sleman, D.I. Yogyakarta",
-  avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
-  memberId: "SIP-9824-SLM",
-  memberSince: "Maret 2024",
-  membershipLevel: "Gold",
-  points: 1450,
-  notificationsEnabled: true,
-  emailUpdates: true
-};
+
 export const MERCHANTS_DATA = [
   {
     id: "m_kaliurang",

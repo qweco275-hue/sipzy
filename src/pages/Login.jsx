@@ -7,8 +7,8 @@ export const Login = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const redirect = searchParams.get("redirect") || "/dashboard";
-  const [email, setEmail] = useState("bagus.wicaksono@sipzy.id");
-  const [password, setPassword] = useState("password123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -29,10 +29,7 @@ export const Login = () => {
       setLoading(false);
     }
   };
-  const handleQuickLogin = (demoEmail) => {
-    setEmail(demoEmail);
-    setPassword("demoPass123");
-  };
+  
   return <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#FFF9F3]">
       {
     /* Left Column: Brand & Lifestyle Visual Asset */
@@ -90,32 +87,7 @@ export const Login = () => {
             </p>
           </div>
 
-          {
-    /* Quick Demo Autofill helper */
-  }
-          <div className="p-3.5 rounded-2xl bg-[#F5E7DA]/60 border border-[#F5E7DA] text-xs space-y-2">
-            <p className="font-semibold text-[#3D2117] text-[11px]">Akun Demo Pengujian Cepat:</p>
-            <div className="flex flex-wrap gap-2">
-              <button
-    type="button"
-    onClick={() => handleQuickLogin("bagus.wicaksono@sipzy.id")}
-    className="py-1 px-2.5 rounded-lg bg-white hover:bg-stone-50 border border-[#F5E7DA] text-[11px] font-medium text-[#9B421F] shadow-xs cursor-pointer"
-  >
-                Bagus (Gold · 1.450 Poin)
-              </button>
-              <button
-    type="button"
-    onClick={() => handleQuickLogin("maya.specialty@sipzy.id")}
-    className="py-1 px-2.5 rounded-lg bg-white hover:bg-stone-50 border border-[#F5E7DA] text-[11px] font-medium text-[#3D2117] shadow-xs cursor-pointer"
-  >
-                Maya (Member Baru Sleman)
-              </button>
-            </div>
-          </div>
-
-          {error && <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
-              {error}
-            </div>}
+          
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
