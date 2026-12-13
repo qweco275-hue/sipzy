@@ -17,6 +17,7 @@ import { Login } from "./pages/Login";
 import { Register } from "./pages/Register";
 import { Profile } from "./pages/Profile";
 import { About } from "./pages/About";
+import { PWAControls } from "./components/common/PWAControls";
 export default function App() {
   return <AuthProvider>
       <AppProvider>
@@ -57,6 +58,7 @@ export default function App() {
   }
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+          <PWAControls />
         </BrowserRouter>
       </AppProvider>
     </AuthProvider>;

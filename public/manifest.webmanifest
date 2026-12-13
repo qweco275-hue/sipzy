@@ -1,0 +1,48 @@
+
+{
+  "id": "/",
+  "name": "SIPZY — Kopi & Loyalty Platform",
+  "short_name": "SIPZY",
+  "description": "Jelajahi coffee shop di Sleman, pesan kopi, dan kumpulkan reward dalam satu platform.",
+  "lang": "id-ID",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#FFF9F3",
+  "theme_color": "#3D2117",
+  "categories": ["food", "lifestyle", "shopping"],
+  "icons": [
+    {
+      "src": "/icons/sipzy-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/sipzy-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/sipzy-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Jelajahi Kedai",
+      "short_name": "Jelajah",
+      "url": "/discover"
+    },
+    {
+      "name": "Dompet Poin",
+      "short_name": "Wallet",
+      "url": "/wallet"
+    }
+  ]
+}
