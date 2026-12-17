@@ -1,4 +1,3 @@
-
 {
   "id": "/",
   "name": "SIPZY — Kopi & Loyalty Platform",
@@ -8,26 +7,33 @@
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait-primary",
   "background_color": "#FFF9F3",
   "theme_color": "#3D2117",
-  "categories": ["food", "lifestyle", "shopping"],
+  "categories": [
+    "food",
+    "lifestyle",
+    "shopping"
+  ],
   "icons": [
     {
-      "src": "/icons/sipzy-192.png",
+      "src": "/images/sipzy-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/sipzy-512.png",
+      "src": "/images/sipzy-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/sipzy-maskable-512.png",
+      "src": "/images/sipzy-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

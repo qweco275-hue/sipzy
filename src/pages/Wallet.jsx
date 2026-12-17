@@ -6,53 +6,16 @@ import {
   Gift,
   Coffee,
   CheckCircle2,
-  Plus,
-  Minus,
-  Zap
 } from "lucide-react";
 import { DigitalLoyaltyCard } from "../components/loyalty/DigitalLoyaltyCard";
 import { useAuth } from "../context/AuthContext";
 import { useApp } from "../context/AppContext";
 import { loyaltyService } from "../services/loyaltyService";
-import { authService } from "../services/authService";
 export const Wallet = () => {
-  const { user, refreshUser } = useAuth();
-  const { transactions, showToast } = useApp();
+  const { user } = useAuth();
+  const { transactions } = useApp();
   if (!user) return null;
   const tierInfo = loyaltyService.getNextTierInfo(user.points, user.membershipLevel);
-  const handleSimulatePoints = (amount, reason) => {
-    const newPoints = Math.max(0, user.points + amount);
-    authService.updatePoints(newPoints);
-    loyaltyService.addTransaction({
-      userId: user.id,
-      type: amount > 0 ? "DIPEROLEH" : "DITUKARKAN",
-      title: reason,
-      points: amount,
-      status: "Selesai"
-    });
-    refreshUser();
-    showToast(
-      amount > 0 ? `+${amount} Poin Diperoleh!` : `${amount} Poin Ditukarkan`,
-      `${reason}. Saldo Baru: ${newPoints.toLocaleString("id-ID")} Poin (${tierInfo.currentTier})`,
-      amount > 0 ? "success" : "info"
-    );
-  };
-  const handleSimulateTier = (targetTier) => {
-    let targetPoints = 150;
-    if (targetTier === "Silver") targetPoints = 450;
-    else if (targetTier === "Gold") targetPoints = 1200;
-    else if (targetTier === "Black Diamond") targetPoints = 2200;
-    authService.updatePoints(targetPoints);
-    loyaltyService.addTransaction({
-      userId: user.id,
-      type: "BONUS",
-      title: `Pencapaian Level Baru: ${targetTier}`,
-      points: targetPoints - user.points,
-      status: "Selesai"
-    });
-    refreshUser();
-    showToast(`Level Membership Naik ke ${targetTier}!`, `Tampilan kartu loyalitas digital Anda telah berubah otomatis secara real-time.`, "success");
-  };
   return <div className="space-y-10 max-w-5xl mx-auto">
       {
     /* Judul Halaman */
@@ -137,74 +100,8 @@ export const Wallet = () => {
       </div>
 
       {
-    /* 3. STUDIO SIMULASI REAL-TIME (PENGUJIAN KARTU & TIER) */
+    /* Poin diperoleh dari transaksi pesanan dan penukaran reward yang tercatat. */
   }
-      <div className="bg-gradient-to-br from-[#FFF9F3] to-[#F5E7DA]/50 rounded-3xl p-6 border border-[#F5E7DA] shadow-xs space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h3 className="text-sm font-bold text-[#3D2117] flex items-center gap-1.5">
-              <Zap className="w-4 h-4 text-[#E87832]" />
-              <span>Studio Simulasi Poin Real-Time</span>
-            </h3>
-            <p className="text-xs text-[#8B7468] mt-0.5">
-              Uji bagaimana kartu digital dan indikator level bereaksi seketika terhadap perubahan saldo poin.
-            </p>
-          </div>
-          <span className="text-[11px] font-mono text-[#9B421F] font-bold">
-            Saldo Sekarang: {user.points.toLocaleString("id-ID")} POIN
-          </span>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
-          <button
-    onClick={() => handleSimulatePoints(50, "Seduhan Manual V60 Kaliurang")}
-    className="py-2 px-3 rounded-xl bg-white hover:bg-stone-50 border border-[#F5E7DA] text-xs font-semibold text-[#3D2117] flex items-center justify-center gap-1.5 shadow-xs transition-all hover:border-[#E87832] cursor-pointer"
-  >
-            <Plus className="w-3.5 h-3.5 text-emerald-600" />
-            <span>+50 Poin (Kopi)</span>
-          </button>
-
-          <button
-    onClick={() => handleSimulatePoints(250, "Beli Biji Kopi Merapi 250g")}
-    className="py-2 px-3 rounded-xl bg-white hover:bg-stone-50 border border-[#F5E7DA] text-xs font-semibold text-[#3D2117] flex items-center justify-center gap-1.5 shadow-xs transition-all hover:border-[#E87832] cursor-pointer"
-  >
-            <Plus className="w-3.5 h-3.5 text-emerald-600" />
-            <span>+250 Poin (Beans)</span>
-          </button>
-
-          <button
-    onClick={() => handleSimulatePoints(-500, "Penukaran Voucher Kopi Gratis")}
-    disabled={user.points < 500}
-    className="py-2 px-3 rounded-xl bg-white hover:bg-stone-50 border border-[#F5E7DA] text-xs font-semibold text-[#3D2117] flex items-center justify-center gap-1.5 shadow-xs transition-all hover:border-[#E87832] cursor-pointer disabled:opacity-50"
-  >
-            <Minus className="w-3.5 h-3.5 text-[#9B421F]" />
-            <span>-500 Poin (Tukar)</span>
-          </button>
-
-          <button
-    onClick={() => handleSimulatePoints(1e3, "Bonus Sesi Cupping Eksklusif")}
-    className="py-2 px-3 rounded-xl bg-white hover:bg-stone-50 border border-[#F5E7DA] text-xs font-semibold text-[#3D2117] flex items-center justify-center gap-1.5 shadow-xs transition-all hover:border-[#E87832] cursor-pointer"
-  >
-            <Sparkles className="w-3.5 h-3.5 text-[#E87832]" />
-            <span>+1.000 Poin (Naik Tier)</span>
-          </button>
-        </div>
-
-        {
-    /* Tombol Pindah Tier Instan */
-  }
-        <div className="pt-3 border-t border-[#F5E7DA]/80 flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-semibold text-[#8B7468]">Ganti Tema Level:</span>
-          {["Bronze", "Silver", "Gold", "Black Diamond"].map((tier) => <button
-    key={tier}
-    onClick={() => handleSimulateTier(tier)}
-    className={`py-1 px-2.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${user.membershipLevel === tier ? "bg-[#9B421F] text-white shadow-xs" : "bg-white hover:bg-stone-50 text-[#8B7468] border border-[#F5E7DA]"}`}
-  >
-              {tier}
-            </button>)}
-        </div>
-      </div>
-
       {
     /* 4. HAK ISTIMEWA MEMBER */
   }

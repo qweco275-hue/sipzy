@@ -1,57 +1,82 @@
-import { INITIAL_ORDERS } from "../data/mockData";
 const ORDERS_KEY = "sipzy_user_orders";
+
+const readAllOrders = () => {
+  try {
+    const value = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+    return Array.isArray(value) ? value : [];
+  } catch {
+    localStorage.removeItem(ORDERS_KEY);
+    return [];
+  }
+};
+
 export const orderService = {
-  getOrders() {
-    const raw = localStorage.getItem(ORDERS_KEY);
-    if (!raw) {
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(INITIAL_ORDERS));
-      return INITIAL_ORDERS;
-    }
-    try {
-      return JSON.parse(raw);
-    } catch {
-      return INITIAL_ORDERS;
-    }
+  getAllOrders() {
+    return readAllOrders();
   },
-  getOrderById(id) {
-    const orders = this.getOrders();
-    return orders.find((o) => o.id === id);
+
+  getOrders(userId) {
+    if (!userId) return [];
+    return readAllOrders()
+      .filter((order) => order.userId === userId)
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   },
+
+  getOrderById(id, userId) {
+    if (!userId) return undefined;
+    return this.getOrders(userId).find((order) => order.id === id);
+  },
+
   createOrder(params) {
-    const orders = this.getOrders();
-    const totalPayment = Math.max(0, params.subtotal - params.discount);
-    const pointsEarned = Math.floor(totalPayment / 1e4);
+    if (!params?.userId) throw new Error("Silakan login sebelum membuat pesanan.");
+    if (!Array.isArray(params.items) || params.items.length === 0) {
+      throw new Error("Keranjang masih kosong.");
+    }
+    if (!params.merchantId || !params.merchantName) {
+      throw new Error("Informasi coffee shop tidak ditemukan.");
+    }
+
+    const items = params.items.map((item) => {
+      const quantity = Number(item?.quantity);
+      const price = Number(item?.product?.price);
+      if (!item?.product?.id || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+        throw new Error("Data jumlah produk tidak valid. Periksa kembali keranjang.");
+      }
+      if (!Number.isFinite(price) || price < 0) {
+        throw new Error("Harga produk tidak valid. Silakan perbarui keranjang.");
+      }
+      return { ...item, quantity, product: { ...item.product, price } };
+    });
+
+    const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+    const requestedDiscount = Math.max(0, Number(params.discount) || 0);
+    const discount = Math.min(subtotal, requestedDiscount);
+    const totalPayment = Math.max(0, subtotal - discount);
+
     const newOrder = {
-      id: `SIP-ORD-${Math.floor(1e4 + Math.random() * 9e4)}`,
-      userId: params.userId,
-      merchantId: params.merchantId,
-      merchantName: params.merchantName,
-      items: params.items,
-      orderType: params.orderType,
-      paymentMethod: params.paymentMethod,
-      subtotal: params.subtotal,
-      discount: params.discount,
-      promoCode: params.promoCode,
+      ...params,
+      id: `SIP-ORD-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+      items,
+      subtotal,
+      discount,
       totalPayment,
-      pointsEarned,
+      pointsEarned: Math.floor(totalPayment / 10000),
       status: "Sedang Diproses",
-      date: (/* @__PURE__ */ new Date()).toLocaleDateString("id-ID", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
-      }) + " WIB",
-      createdAt: Date.now()
+      paymentStatus: "Simulasi",
+      createdAt: Date.now(),
+      date: new Date().toLocaleString("id-ID"),
     };
-    const updated = [newOrder, ...orders];
-    localStorage.setItem(ORDERS_KEY, JSON.stringify(updated));
+
+    localStorage.setItem(ORDERS_KEY, JSON.stringify([newOrder, ...readAllOrders()]));
     return newOrder;
   },
-  updateOrderStatus(orderId, status) {
-    const orders = this.getOrders();
-    const updated = orders.map((o) => o.id === orderId ? { ...o, status } : o);
+
+  updateOrderStatus(orderId, status, userId) {
+    if (!userId) return [];
+    const updated = readAllOrders().map((order) =>
+      order.id === orderId && order.userId === userId ? { ...order, status } : order
+    );
     localStorage.setItem(ORDERS_KEY, JSON.stringify(updated));
-    return updated;
-  }
+    return this.getOrders(userId);
+  },
 };

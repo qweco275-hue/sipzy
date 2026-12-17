@@ -133,7 +133,7 @@ export function PWAControls() {
 
           <div className="flex items-start gap-3 pr-5">
             <img
-              src="/icons/sipzy-192.png"
+              src="/images/sipzy-192.png"
               alt="SIPZY"
               className="h-12 w-12 rounded-xl"
             />

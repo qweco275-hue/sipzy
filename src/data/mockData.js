@@ -9,7 +9,7 @@ export const MERCHANTS_DATA = [
     location: "Ngaglik, Sleman",
     address: "Jl. Kaliurang Km 7.8, Sinduharjo, Ngaglik, Sleman",
     openingHours: "08:00 - 21:00 WIB",
-    coverImage: "/images/merchant_specialty_roastery_1793559240547.jpg",
+    coverImage: "/images/merchant_specialty_roastery_1793559240547.webp",
     logoImage: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=160&q=80",
     description: "Pelopor single-origin manual brew legendaris di Sleman. Menyajikan biji kopi mikro langsung dari petani nusantara dan roasting harian dengan cerita di setiap cangkirnya.",
     distance: "1.2 km",
@@ -26,7 +26,7 @@ export const MERCHANTS_DATA = [
     location: "Palagan, Sleman",
     address: "Jl. Palagan Tentara Pelajar No. 88, Sariharjo, Ngaglik, Sleman",
     openingHours: "07:30 - 22:00 WIB",
-    coverImage: "/images/hero_coffee_atmosphere_1793559239277.jpg",
+    coverImage: "/images/hero_coffee_atmosphere_1793559239277.webp",
     logoImage: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=160&q=80",
     description: "Surga pencinta kopi spesialti di Jogja utara. Menggunakan mesin sangrai canggih dan espresso machine modern dengan sajian blend juara dan manual brew kelas dunia.",
     distance: "2.4 km",
@@ -43,7 +43,7 @@ export const MERCHANTS_DATA = [
     location: "Seturan, Sleman",
     address: "Jl. Seturan Raya No. 4, Caturtunggal, Depok, Sleman",
     openingHours: "08:00 - 23:00 WIB",
-    coverImage: "/images/merchant_botanical_cafe_1793559240749.jpg",
+    coverImage: "/images/merchant_botanical_cafe_1793559240749.webp",
     logoImage: "https://images.unsplash.com/photo-1509785307050-d4066910ec1e?auto=format&fit=crop&w=160&q=80",
     description: "Favorit mahasiswa dan pekerja kreatif di kawasan Seturan Sleman. Terkenal dengan varian kopi susu gula aren gurih, red velvet, matcha latte, dan cold brew praktis.",
     distance: "1.8 km",
@@ -60,7 +60,7 @@ export const MERCHANTS_DATA = [
     location: "Condongcatur, Sleman",
     address: "Jl. Pandean Sari Blok IV No. 10A, Condongcatur, Depok, Sleman",
     openingHours: "08:00 - 23:00 WIB",
-    coverImage: "/images/merchant_botanical_cafe_1793559240749.jpg",
+    coverImage: "/images/merchant_botanical_cafe_1793559240749.webp",
     logoImage: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=160&q=80",
     description: "Kafe asri dua lantai dengan taman rindang di Condongcatur Sleman. Suasana tenang ideal untuk nugas, meeting santai, dan menikmati artisan pastry hangat.",
     distance: "3.1 km",
@@ -77,7 +77,7 @@ export const MERCHANTS_DATA = [
     location: "Ngaglik, Sleman",
     address: "Jl. Damai No. 111, Sinduharjo, Ngaglik, Sleman",
     openingHours: "09:00 - 23:00 WIB",
-    coverImage: "/images/merchant_specialty_roastery_1793559240547.jpg",
+    coverImage: "/images/merchant_specialty_roastery_1793559240547.webp",
     logoImage: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=160&q=80",
     description: "Perpaduan arsitektur modern tropis dengan seduhan kopi spesialti dan menu makanan nusantara kontemporer di kawasan kuliner Jalan Damai Sleman.",
     distance: "3.8 km",
@@ -94,7 +94,7 @@ export const MERCHANTS_DATA = [
     location: "Caturtunggal, Sleman",
     address: "Jl. Tambak Bayan No. 23, Babarsari, Caturtunggal, Sleman",
     openingHours: "07:30 - 22:00 WIB",
-    coverImage: "/images/hero_coffee_atmosphere_1793559239277.jpg",
+    coverImage: "/images/hero_coffee_atmosphere_1793559239277.webp",
     logoImage: "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=160&q=80",
     description: "Tempat berkumpulnya komunitas kopi Babarsari. Menghadirkan beragam single origin pilihan dari Lereng Gunung Merapi hingga biji kopi fermentasi dunia.",
     distance: "4.5 km",
@@ -112,7 +112,7 @@ export const PRODUCTS_DATA = [
     category: "Manual Brew (V60)",
     description: "Biji kopi lereng Merapi Sleman yang dipetik matang optimal. Karakter acidity bersih seperti jeruk keprok dengan aftertaste madu liar.",
     price: 32e3,
-    image: "/images/merchant_specialty_roastery_1793559240547.jpg",
+    image: "/images/merchant_specialty_roastery_1793559240547.webp",
     isPopular: true,
     pointsEarned: 3
   },
@@ -123,7 +123,7 @@ export const PRODUCTS_DATA = [
     category: "Manual Brew (V60)",
     description: "Fermentasi anaerobik Aceh Gayo dengan aroma buah berry segar, anggur manis, dan sentuhan cokelat karamel lembut.",
     price: 38e3,
-    image: "/images/merchant_specialty_roastery_1793559240547.jpg",
+    image: "/images/merchant_specialty_roastery_1793559240547.webp",
     isPopular: true,
     pointsEarned: 3
   },
@@ -134,7 +134,7 @@ export const PRODUCTS_DATA = [
     category: "Kopi Susu & Signature",
     description: "Double shot espresso racikan lokal dipadu susu segar Sleman dan sirup gula aren alami dari Kulon Progo.",
     price: 26e3,
-    image: "/images/product_artisan_latte_1793559240756.jpg",
+    image: "/images/product_artisan_latte_1793559240756.webp",
     isPopular: true,
     pointsEarned: 2
   },
@@ -145,7 +145,7 @@ export const PRODUCTS_DATA = [
     category: "Pastry & Makanan",
     description: "Pastry mentega renyah berlapis dengan isian cokelat couverture hangat yang dipanggang segar setiap pagi.",
     price: 28e3,
-    image: "/images/merchant_botanical_cafe_1793559240749.jpg",
+    image: "/images/merchant_botanical_cafe_1793559240749.webp",
     isPopular: false,
     pointsEarned: 2
   },
@@ -157,7 +157,7 @@ export const PRODUCTS_DATA = [
     category: "Espresso Bar",
     description: "Double ristretto espresso blend juara berpadu microfoam oat milk creamy dengan aroma roasted hazelnut yang lembut.",
     price: 36e3,
-    image: "/images/product_artisan_latte_1793559240756.jpg",
+    image: "/images/product_artisan_latte_1793559240756.webp",
     isPopular: true,
     pointsEarned: 3
   },
@@ -168,7 +168,7 @@ export const PRODUCTS_DATA = [
     category: "Cold Brew",
     description: "Seduhan dingin kulit buah kopi (cascara) berkarbonasi nitro dengan sensasi buah kismis dan asam segar yang menyegarkan.",
     price: 34e3,
-    image: "/images/hero_coffee_atmosphere_1793559239277.jpg",
+    image: "/images/hero_coffee_atmosphere_1793559239277.webp",
     isPopular: true,
     pointsEarned: 3
   },
@@ -179,7 +179,7 @@ export const PRODUCTS_DATA = [
     category: "Kopi Susu & Signature",
     description: "Espresso dingin berpadu susu kental manis kayu manis Ceylon aromatik dan taburan bubuk rempah nusantara.",
     price: 35e3,
-    image: "/images/product_artisan_latte_1793559240756.jpg",
+    image: "/images/product_artisan_latte_1793559240756.webp",
     isPopular: false,
     pointsEarned: 3
   },
@@ -191,7 +191,7 @@ export const PRODUCTS_DATA = [
     category: "Kopi Susu & Signature",
     description: "Varian terlaris di Seturan. Paduan seimbang espresso pekat, susu murni, dan sirup gula kelapa khas Jawa.",
     price: 24e3,
-    image: "/images/product_artisan_latte_1793559240756.jpg",
+    image: "/images/product_artisan_latte_1793559240756.webp",
     isPopular: true,
     pointsEarned: 2
   },
@@ -202,7 +202,7 @@ export const PRODUCTS_DATA = [
     category: "Espresso Bar",
     description: "Lapisan sirup vanilla, susu segar, double shot espresso, dan drizzle saus karamel lezat di atasnya.",
     price: 29e3,
-    image: "/images/product_artisan_latte_1793559240756.jpg",
+    image: "/images/product_artisan_latte_1793559240756.webp",
     isPopular: true,
     pointsEarned: 2
   },
@@ -213,7 +213,7 @@ export const PRODUCTS_DATA = [
     category: "Pastry & Makanan",
     description: "Kue danish renyah beraroma vanila dengan taburan kacang almond panggang dan gula halus.",
     price: 25e3,
-    image: "/images/merchant_botanical_cafe_1793559240749.jpg",
+    image: "/images/merchant_botanical_cafe_1793559240749.webp",
     isPopular: false,
     pointsEarned: 2
   },
@@ -225,7 +225,7 @@ export const PRODUCTS_DATA = [
     category: "Espresso Bar",
     description: "Double espresso segar disajikan di atas air dingin dan es kristal, mempertahankan rasa bersih dan harum bunga kopi.",
     price: 25e3,
-    image: "/images/product_artisan_latte_1793559240756.jpg",
+    image: "/images/product_artisan_latte_1793559240756.webp",
     isPopular: true,
     pointsEarned: 2
   },
@@ -236,7 +236,7 @@ export const PRODUCTS_DATA = [
     category: "Pastry & Makanan",
     description: "Roti brioche panggang lembut dengan telur orak-arik krim, aroma minyak truffle putih, dan irisan daun kucai.",
     price: 45e3,
-    image: "/images/merchant_botanical_cafe_1793559240749.jpg",
+    image: "/images/merchant_botanical_cafe_1793559240749.webp",
     isPopular: true,
     pointsEarned: 4
   }
@@ -250,7 +250,7 @@ export const REWARDS_DATA = [
     category: "Minuman Gratis",
     voucherCode: "SIPZY-KOPF-500",
     validUntil: "Berlaku 30 hari setelah penukaran",
-    image: "/images/product_artisan_latte_1793559240756.jpg"
+    image: "/images/product_artisan_latte_1793559240756.webp"
   },
   {
     id: "rew_02",
@@ -260,7 +260,7 @@ export const REWARDS_DATA = [
     category: "Diskon Pesanan",
     voucherCode: "SIPZY-DISKON-20",
     validUntil: "Berlaku 14 hari setelah penukaran",
-    image: "/images/hero_coffee_atmosphere_1793559239277.jpg"
+    image: "/images/hero_coffee_atmosphere_1793559239277.webp"
   },
   {
     id: "rew_03",
@@ -270,7 +270,7 @@ export const REWARDS_DATA = [
     category: "Minuman Gratis",
     voucherCode: "SIPZY-LATTE-1K",
     validUntil: "Berlaku 30 hari setelah penukaran",
-    image: "/images/product_artisan_latte_1793559240756.jpg"
+    image: "/images/product_artisan_latte_1793559240756.webp"
   },
   {
     id: "rew_04",
@@ -280,7 +280,7 @@ export const REWARDS_DATA = [
     category: "Pastry Gratis",
     voucherCode: "SIPZY-PASTRY-GRATIS",
     validUntil: "Berlaku 21 hari setelah penukaran",
-    image: "/images/merchant_botanical_cafe_1793559240749.jpg"
+    image: "/images/merchant_botanical_cafe_1793559240749.webp"
   },
   {
     id: "rew_05",
@@ -291,7 +291,7 @@ export const REWARDS_DATA = [
     merchantName: "Klinik Kopi & Roastery Kaliurang",
     voucherCode: "SIPZY-VIP-CUPPING",
     validUntil: "Berlaku 60 hari setelah penukaran",
-    image: "/images/merchant_specialty_roastery_1793559240547.jpg"
+    image: "/images/merchant_specialty_roastery_1793559240547.webp"
   },
   {
     id: "rew_06",
@@ -301,7 +301,7 @@ export const REWARDS_DATA = [
     category: "Minuman Gratis",
     voucherCode: "SIPZY-BTL-COLDBREW",
     validUntil: "Berlaku 30 hari setelah penukaran",
-    image: "/images/hero_coffee_atmosphere_1793559239277.jpg"
+    image: "/images/hero_coffee_atmosphere_1793559239277.webp"
   }
 ];
 export const PROMOTIONS_DATA = [

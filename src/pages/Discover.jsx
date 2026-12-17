@@ -23,7 +23,8 @@ export const Discover = () => {
     "Palagan",
     "Seturan",
     "Condongcatur",
-    "Caturtunggal"
+    "Caturtunggal",
+    "Depok",
   ];
   const filteredMerchants = useMemo(() => {
     return merchantService.filterMerchants({

@@ -14,7 +14,7 @@ import {
 import { useApp } from "../context/AppContext";
 import { useAuth } from "../context/AuthContext";
 export const Cart = () => {
-  const { cart, updateCartQty, removeFromCart, clearCart, cartSubtotal, cartTotalCount } = useApp();
+  const { cart, updateCartQty,updateCartNotes, removeFromCart, clearCart, cartSubtotal, cartTotalCount } = useApp();
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const [promoInput, setPromoInput] = useState("");
@@ -120,9 +120,30 @@ export const Cart = () => {
                     <p className="text-[11px] text-[#8B7468] font-mono mt-0.5">
                       Rp {item.product.price.toLocaleString("id-ID")} / porsi
                     </p>
-                    {item.notes && <p className="text-[10px] text-[#C85A2A] italic mt-0.5">
-                        Catatan: {item.notes}
-                      </p>}
+                    <div className="mt-3">
+  <label
+    htmlFor={`notes-${item.product.id}`}
+    className="block text-[10px] font-bold text-[#8B7468] mb-1.5"
+  >
+    CATATAN PESANAN
+  </label>
+
+  <textarea
+    id={`notes-${item.product.id}`}
+    value={item.notes || ""}
+    onChange={(e) =>
+      updateCartNotes(item.product.id, e.target.value)
+    }
+    maxLength={160}
+    rows={2}
+    placeholder="Contoh: Less sugar, es sedikit..."
+    className="w-full resize-none rounded-xl border border-[#F5E7DA] bg-[#FFF9F3] px-3 py-2 text-xs text-[#3D2117] placeholder:text-[#B5A398] focus:border-[#9B421F] focus:outline-none"
+  />
+
+  <p className="mt-1 text-right text-[10px] text-[#A89487]">
+    {(item.notes || "").length}/160 karakter
+  </p>
+</div>
                   </div>
 
                   <div className="flex items-center justify-between pt-2">

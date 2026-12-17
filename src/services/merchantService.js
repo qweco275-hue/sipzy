@@ -1,53 +1,173 @@
+
 import { MERCHANTS_DATA, PRODUCTS_DATA } from "../data/mockData";
+
 const FAVORITES_KEY = "sipzy_favorites";
+
+const getStoredFavorites = () => {
+  try {
+    const raw = localStorage.getItem(FAVORITES_KEY);
+    if (!raw) return [];
+
+    const parsed = JSON.parse(raw);
+
+    if (!Array.isArray(parsed)) return [];
+
+    // Hanya simpan ID kedai yang benar-benar tersedia.
+    const validIds = new Set(MERCHANTS_DATA.map((merchant) => merchant.id));
+    return parsed.filter((id) => validIds.has(id));
+  } catch {
+    return [];
+  }
+};
+
+const saveFavorites = (favorites) => {
+  try {
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+  } catch (error) {
+    console.error("Gagal menyimpan favorit:", error);
+  }
+};
+
+const getDistanceValue = (distance) => {
+  const value = Number.parseFloat(String(distance || "").replace(",", "."));
+  return Number.isFinite(value) ? value : Number.MAX_SAFE_INTEGER;
+};
+
 export const merchantService = {
   getAllMerchants() {
-    return MERCHANTS_DATA;
+    return [...MERCHANTS_DATA];
   },
+
   getMerchantById(id) {
-    return MERCHANTS_DATA.find((m) => m.id === id);
+    return MERCHANTS_DATA.find((merchant) => merchant.id === id) || null;
   },
+
   getProductsByMerchant(merchantId) {
-    return PRODUCTS_DATA.filter((p) => p.merchantId === merchantId);
+    return PRODUCTS_DATA.filter(
+      (product) => product.merchantId === merchantId
+    );
   },
+
   getAllProducts() {
-    return PRODUCTS_DATA;
+    return [...PRODUCTS_DATA];
   },
-  filterMerchants(params) {
+
+  filterMerchants(params = {}) {
+    const {
+      query = "",
+      category = "Semua",
+      location,
+      minRating = 0,
+      sortBy = "popular",
+    } = params;
+
     let result = [...MERCHANTS_DATA];
-    if (params.query && params.query.trim()) {
-      const q = params.query.toLowerCase().trim();
-      result = result.filter(
-        (m) => m.name.toLowerCase().includes(q) || m.location.toLowerCase().includes(q) || m.address.toLowerCase().includes(q) || m.tags.some((t) => t.toLowerCase().includes(q)) || m.description.toLowerCase().includes(q)
+
+    // Pencarian berdasarkan nama, lokasi, kategori, alamat, dan tag.
+    const keyword = query.trim().toLowerCase();
+
+    if (keyword) {
+      result = result.filter((merchant) => {
+        const searchableText = [
+          merchant.name,
+          merchant.category,
+          merchant.location,
+          merchant.address,
+          merchant.description,
+          merchant.openingHours,
+          merchant.priceRange,
+          ...(merchant.tags || []),
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+
+        return searchableText.includes(keyword);
+      });
+    }
+
+    // Filter kategori.
+    if (category && category !== "Semua") {
+      const knownCategories = [
+        "Kopi Spesialti",
+        "Roastery",
+        "Kafe",
+        "Coffee Shop",
+      ];
+
+      if (category === "Lainnya") {
+        result = result.filter(
+          (merchant) => !knownCategories.includes(merchant.category)
+        );
+      } else {
+        result = result.filter(
+          (merchant) => merchant.category === category
+        );
+      }
+    }
+
+    // Filter lokasi.
+    if (location && location !== "Semua") {
+      result = result.filter((merchant) =>
+        merchant.location
+          .toLowerCase()
+          .includes(location.toLowerCase())
       );
     }
-    if (params.category && params.category !== "Semua") {
-      result = result.filter((m) => m.category === params.category);
+
+    // Filter rating minimum.
+    if (Number(minRating) > 0) {
+      result = result.filter(
+        (merchant) => Number(merchant.rating) >= Number(minRating)
+      );
     }
-    if (params.location && params.location !== "Semua") {
-      result = result.filter((m) => m.location.toLowerCase().includes(params.location.toLowerCase()));
+
+    // Pengurutan hasil.
+    switch (sortBy) {
+      case "rating":
+        result.sort((a, b) => b.rating - a.rating);
+        break;
+
+      case "nearest":
+        result.sort(
+          (a, b) =>
+            getDistanceValue(a.distance) -
+            getDistanceValue(b.distance)
+        );
+        break;
+
+      case "popular":
+      default:
+        result.sort((a, b) => b.reviewCount - a.reviewCount);
+        break;
     }
-    if (params.minRating && params.minRating > 0) {
-      result = result.filter((m) => m.rating >= params.minRating);
-    }
-    if (params.sortBy === "rating") {
-      result.sort((a, b) => b.rating - a.rating);
-    } else if (params.sortBy === "popular") {
-      result.sort((a, b) => b.reviewCount - a.reviewCount);
-    } else if (params.sortBy === "nearest") {
-      result.sort((a, b) => parseFloat(a.distance) - parseFloat(b.distance));
-    }
+
     return result;
   },
+
   getFavorites() {
-    const raw = localStorage.getItem(FAVORITES_KEY);
-    return raw ? JSON.parse(raw) : ["m_kaliurang"];
+    return getStoredFavorites();
   },
+
   toggleFavorite(merchantId) {
-    const favorites = this.getFavorites();
-    const exists = favorites.includes(merchantId);
-    const updated = exists ? favorites.filter((id) => id !== merchantId) : [...favorites, merchantId];
-    localStorage.setItem(FAVORITES_KEY, JSON.stringify(updated));
+    const merchantExists = MERCHANTS_DATA.some(
+      (merchant) => merchant.id === merchantId
+    );
+
+    if (!merchantExists) return getStoredFavorites();
+
+    const favorites = getStoredFavorites();
+
+    const updated = favorites.includes(merchantId)
+      ? favorites.filter((id) => id !== merchantId)
+      : [...favorites, merchantId];
+
+    saveFavorites(updated);
+
     return updated;
-  }
+  },
+
+  isFavorite(merchantId) {
+    return getStoredFavorites().includes(merchantId);
+  },
 };

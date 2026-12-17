@@ -12,15 +12,15 @@ export const AuthProvider = ({ children }) => {
     setUser(current);
   };
   const login = async (email, password) => {
-    const res = authService.login(email, password);
+    const res = await authService.login(email, password);
     if (res.success && res.user) {
       setUser(res.user);
       return { success: true };
     }
     return { success: false, error: res.error || "Failed to sign in" };
   };
-  const register = async (name, email, phone) => {
-    const res = authService.register(name, email, phone);
+  const register = async (name, email, phone, password) => {
+    const res = await authService.register(name, email, phone, password);
     if (res.success && res.user) {
       setUser(res.user);
       return { success: true };
